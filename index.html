@@ -842,7 +842,7 @@
       const maxR = Math.hypot(imgW, imgH) / 2;
       const start = performance.now(), dur = 950;
       function tick(now) {
-        const t = Math.min((now - start) / dur, 1);
+        const t = Math.min(Math.max(0, (now - start) / dur), 1);
         ctx.clearRect(0, 0, GW, GH);
         ctx.save();
         ctx.beginPath(); ctx.rect(imgLeft, imgTop, imgW, imgH); ctx.clip();
